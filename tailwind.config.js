@@ -1,38 +1,23 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-    content: [
-        "./index.html",
-        "./src/**/*.{js,ts,jsx,tsx}",
-    ],
-    theme: {
-        extend: {
-            fontFamily: {
-                sans: ['Inter', 'system-ui', 'sans-serif'],
-            },
-            colors: {
-                background: '#0a0a0a',
-                foreground: '#ededed',
-                accent: {
-                    light: '#3b82f6',
-                    DEFAULT: '#2563eb',
-                    dark: '#1d4ed8'
-                }
-            },
-            animation: {
-                'fade-in': 'fadeIn 1s ease-out',
-                'slide-up': 'slideUp 0.8s ease-out',
-            },
-            keyframes: {
-                fadeIn: {
-                    '0%': { opacity: '0' },
-                    '100%': { opacity: '1' },
-                },
-                slideUp: {
-                    '0%': { opacity: '0', transform: 'translateY(20px)' },
-                    '100%': { opacity: '1', transform: 'translateY(0)' },
-                }
-            }
-        },
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"Syne"', "system-ui", "sans-serif"],
+        serif: ['"Instrument Serif"', "Georgia", "serif"],
+        mono: ['"IBM Plex Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+      },
+      colors: {
+        canvas: "var(--bg)",
+        elevated: "var(--bg-elevated)",
+        ink: "var(--ink)",
+        muted: "var(--muted)",
+        dim: "var(--dim)",
+        accent: "var(--accent)",
+        accent2: "var(--accent-2)",
+      },
     },
-    plugins: [],
-}
+  },
+  plugins: [],
+};

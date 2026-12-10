@@ -1,51 +1,53 @@
-import { PERSONAL_DATA } from "../constants/data";
 import { motion } from "framer-motion";
-import { Trophy, ExternalLink } from "lucide-react";
+import { Trophy, ArrowUpRight } from "lucide-react";
+import { PERSONAL_DATA } from "../constants/data";
 
 export default function Recognition() {
-    if (!PERSONAL_DATA.recognition?.length) return null;
+  if (!PERSONAL_DATA.recognition?.length) return null;
 
-    return (
-        <section className="py-16 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto">
-            <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="mb-12"
-            >
-                <h3 className="text-sm uppercase tracking-widest text-zinc-500 mb-4 flex items-center gap-4">
-                    <span className="w-8 h-px bg-zinc-700" />
-                    Recognition
+  return (
+    <section className="relative py-16 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+      <div className="flex items-center gap-4 mb-10 font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--accent)]">
+        <span className="w-8 h-px bg-[var(--accent)]" />
+        <span>RECOGNITION & SHOWCASES</span>
+      </div>
+
+      <div className="space-y-4">
+        {PERSONAL_DATA.recognition.map((item, i) => (
+          <motion.a
+            key={i}
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="group panel-elevated rounded-xl p-6 border border-[var(--line)] hover:border-[var(--accent)] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div className="flex items-start gap-4">
+              <div className="w-11 h-11 rounded-lg border border-[var(--line-strong)] bg-[var(--surface-strong)] flex items-center justify-center shrink-0 text-[var(--accent)]">
+                <Trophy size={18} />
+              </div>
+              <div>
+                <div className="font-mono text-[10px] tracking-[0.2em] text-[var(--accent)] uppercase mb-1">
+                  HONOR // {item.year}
+                </div>
+                <h3 className="font-display font-bold text-lg sm:text-xl text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                  {item.title}
                 </h3>
-            </motion.div>
-
-            <div className="flex flex-col gap-4">
-                {PERSONAL_DATA.recognition.map((item, i) => (
-                    <motion.a
-                        key={i}
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                        className="group flex items-start gap-5 p-6 rounded-2xl border border-white/5 bg-zinc-900/20 hover:bg-zinc-900/50 hover:border-white/10 transition-all duration-300"
-                    >
-                        <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <Trophy size={18} className="text-amber-400" />
-                        </div>
-                        <div className="flex-1">
-                            <div className="flex items-center justify-between gap-2 mb-1">
-                                <h4 className="text-white font-semibold group-hover:text-amber-200 transition-colors duration-300">{item.title}</h4>
-                                <ExternalLink size={14} className="text-zinc-600 group-hover:text-amber-400 transition-colors duration-300 flex-shrink-0" />
-                            </div>
-                            <p className="text-zinc-400 font-light text-sm leading-relaxed">{item.subtitle}</p>
-                        </div>
-                    </motion.a>
-                ))}
+                <p className="mt-1 font-mono text-xs text-[var(--muted)] leading-6">
+                  {item.subtitle}
+                </p>
+              </div>
             </div>
-        </section>
-    );
+            <ArrowUpRight
+              size={18}
+              className="text-[var(--dim)] group-hover:text-[var(--accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 self-end sm:self-center"
+            />
+          </motion.a>
+        ))}
+      </div>
+    </section>
+  );
 }

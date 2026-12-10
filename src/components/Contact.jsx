@@ -1,84 +1,150 @@
-import { PERSONAL_DATA } from "../constants/data";
 import { motion } from "framer-motion";
-import { Mail, Code2, Briefcase, MessageCircle, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Code2, Mail, Briefcase, MessageCircle } from "lucide-react";
+import { PERSONAL_DATA } from "../constants/data";
+import { THEMES } from "../constants/themes";
 
-const links = [
-    { label: "Email", icon: Mail, description: "Professional enquiries", getHref: () => `mailto:${PERSONAL_DATA.contact.email}`, getValue: () => PERSONAL_DATA.contact.email },
-    { label: "GitHub", icon: Code2, description: "Browse my open-source work", getHref: () => PERSONAL_DATA.contact.github, getValue: () => "github.com/Ananthuar" },
-    { label: "LinkedIn", icon: Briefcase, description: "Professional profile", getHref: () => PERSONAL_DATA.contact.linkedin, getValue: () => "linkedin.com/in/ananthuar03" },
-    { label: "WhatsApp", icon: MessageCircle, description: "Quick responses guaranteed", getHref: () => PERSONAL_DATA.contact.whatsapp, getValue: () => "Message me directly" },
+const CHANNELS = [
+  {
+    code: "01",
+    label: "EMAIL",
+    icon: Mail,
+    description: "Direct technical & hiring enquiries",
+    href: `mailto:${PERSONAL_DATA.contact.email}`,
+    value: PERSONAL_DATA.contact.email,
+  },
+  {
+    code: "02",
+    label: "GITHUB",
+    icon: Code2,
+    description: "Open-source repos & live commits",
+    href: PERSONAL_DATA.contact.github,
+    value: "github.com/Ananthuar",
+  },
+  {
+    code: "03",
+    label: "LINKEDIN",
+    icon: Briefcase,
+    description: "Career trajectory & collaborations",
+    href: PERSONAL_DATA.contact.linkedin,
+    value: "linkedin.com/in/ananthuar03",
+  },
+  {
+    code: "04",
+    label: "WHATSAPP",
+    icon: MessageCircle,
+    description: "Fastest response channel",
+    href: PERSONAL_DATA.contact.whatsapp,
+    value: "Message directly",
+  },
 ];
 
-export default function Contact() {
-    return (
-        <section className="relative py-32 overflow-hidden border-t border-white/5">
-            {/* Background soft glow */}
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-[800px] h-[500px] bg-accent/20 rounded-[100%] blur-[120px] opacity-30 pointer-events-none" />
+export default function Contact({ theme, onSelectTheme, onReplayIntro, onFocusArchetype }) {
+  return (
+    <footer
+      id="contact"
+      onMouseEnter={() => onFocusArchetype?.("neuralCore")}
+      className="relative pt-24 pb-24 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto border-t border-[var(--line)] mt-16"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.75 }}
+        className="mb-14"
+      >
+        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--accent)] mb-4">
+          04 // INITIATE HANDSHAKE
+        </p>
+        <h2 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-[-0.03em] text-[var(--ink)] leading-[0.95]">
+          Let&apos;s build something{" "}
+          <span className="font-editorial italic font-normal text-5xl sm:text-7xl lg:text-8xl text-[var(--accent)]">
+            unforgettable.
+          </span>
+        </h2>
+        <p className="mt-5 max-w-xl font-mono text-xs sm:text-sm leading-7 text-[var(--muted)]">
+          Available for AI/ML engineering roles, internships, research collaborations, and ambitious systems architecture.
+        </p>
+      </motion.div>
 
-            <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative z-10">
-                {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    className="mb-16"
-                >
-                    <h3 className="text-sm uppercase tracking-widest text-zinc-500 mb-6 flex items-center gap-4">
-                        <span className="w-8 h-px bg-zinc-700" />
-                        Get In Touch
-                    </h3>
-                    <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-white mb-4">
-                        Let's build something <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-300 to-zinc-600">impactful</span>
-                    </h2>
-                    <p className="text-xl text-zinc-400 font-light max-w-xl">
-                        Open to collaborations, internships, research discussions, and interesting conversations.
-                    </p>
-                </motion.div>
-
-                {/* Contact cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-16">
-                    {links.map((link, i) => {
-                        const Icon = link.icon;
-                        return (
-                            <motion.a
-                                key={i}
-                                href={link.getHref()}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                                className="group flex items-start gap-5 p-6 rounded-2xl border border-white/5 bg-zinc-900/30 hover:bg-zinc-900/60 hover:border-white/10 transition-all duration-300 cursor-pointer"
-                            >
-                                <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/10 group-hover:border-accent/30 transition-all duration-300">
-                                    <Icon size={20} className="text-zinc-400 group-hover:text-accent transition-colors duration-300" />
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                    <div className="flex items-center justify-between gap-2 mb-1">
-                                        <span className="text-xs uppercase tracking-widest text-zinc-500">{link.label}</span>
-                                        <ArrowUpRight size={14} className="text-zinc-600 group-hover:text-accent transition-colors duration-300 flex-shrink-0" />
-                                    </div>
-                                    <p className="text-white font-medium truncate">{link.getValue()}</p>
-                                    <p className="text-sm text-zinc-500 mt-0.5">{link.description}</p>
-                                </div>
-                            </motion.a>
-                        );
-                    })}
+      {/* Architectural 4-Cell Contact Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-[var(--line)] mb-16">
+        {CHANNELS.map((ch, idx) => {
+          const Icon = ch.icon;
+          return (
+            <motion.a
+              key={ch.label}
+              href={ch.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: idx * 0.06 }}
+              className="group p-6 sm:p-8 border-r border-b border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-strong)] backdrop-blur-md transition-all flex flex-col justify-between gap-6"
+            >
+              <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.2em]">
+                <span className="inline-flex items-center gap-2 text-[var(--accent)]">
+                  <Icon size={14} />
+                  <span>
+                    {ch.code} // {ch.label}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  size={15}
+                  className="text-[var(--dim)] group-hover:text-[var(--accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                />
+              </div>
+              <div>
+                <div className="font-display font-bold text-lg sm:text-xl text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors truncate">
+                  {ch.value}
                 </div>
+                <div className="mt-1 font-mono text-xs text-[var(--muted)]">
+                  {ch.description}
+                </div>
+              </div>
+            </motion.a>
+          );
+        })}
+      </div>
 
-                {/* Footer line */}
-                <motion.p
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1, delay: 0.4 }}
-                    className="text-center text-sm text-zinc-600 tracking-wide"
-                >
-                    © {new Date().getFullYear()} {PERSONAL_DATA.name} · Built with React & Framer Motion
-                </motion.p>
-            </div>
-        </section>
-    );
+      {/* Inline Theme Switcher + Colophon */}
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pt-8 border-t border-[var(--line)] font-mono text-[11px] text-[var(--dim)]">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="uppercase tracking-[0.18em] mr-2">PALETTE:</span>
+          {THEMES.map((t) => (
+            <button
+              key={t.slug}
+              type="button"
+              onClick={() => onSelectTheme?.(t.slug)}
+              title={t.name}
+              className={`inline-flex items-center gap-1.5 px-2 py-1 rounded border transition-all ${
+                t.slug === theme.slug
+                  ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--surface-strong)]"
+                  : "border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)]"
+              }`}
+            >
+              <span
+                className="w-2 h-2 rounded-full"
+                style={{ backgroundColor: t.accent }}
+              />
+              <span>{t.slug}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <button
+            type="button"
+            onClick={onReplayIntro}
+            className="text-[var(--muted)] hover:text-[var(--accent)] underline underline-offset-4 transition-colors"
+          >
+            replay :intro
+          </button>
+          <span>
+            © {new Date().getFullYear()} {PERSONAL_DATA.name} · THREE.JS + LIVE GITHUB
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
 }

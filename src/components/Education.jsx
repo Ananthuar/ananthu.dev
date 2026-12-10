@@ -1,57 +1,57 @@
-import { PERSONAL_DATA } from "../constants/data";
 import { motion } from "framer-motion";
 import { GraduationCap, MapPin } from "lucide-react";
+import { PERSONAL_DATA } from "../constants/data";
 
 export default function Education() {
-    return (
-        <section className="py-24 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto">
-            <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="mb-12"
-            >
-                <h3 className="text-sm uppercase tracking-widest text-zinc-500 mb-4 flex items-center gap-4">
-                    <span className="w-8 h-px bg-zinc-700" />
-                    Education
-                </h3>
-            </motion.div>
+  return (
+    <section
+      id="education"
+      className="relative py-20 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto"
+    >
+      <div className="flex items-center gap-4 mb-10 font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--accent)]">
+        <span className="w-8 h-px bg-[var(--accent)]" />
+        <span>EDUCATION</span>
+      </div>
 
-            <div className="flex flex-col gap-6">
-                {PERSONAL_DATA.education.map((edu, i) => (
-                    <motion.div
-                        key={i}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.7, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                        className="group p-8 rounded-2xl border border-white/5 bg-zinc-900/20 hover:bg-zinc-900/40 hover:border-white/10 transition-all duration-500"
-                    >
-                        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-                            <div className="flex items-start gap-4">
-                                <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 mt-1">
-                                    <GraduationCap size={20} className="text-zinc-400" />
-                                </div>
-                                <div>
-                                    <h4 className="text-xl font-semibold text-white leading-tight">{edu.degree}</h4>
-                                    <p className="text-zinc-400 mt-1">{edu.institution}</p>
-                                    <p className="text-zinc-600 text-sm mt-1 flex items-center gap-1">
-                                        <MapPin size={12} />
-                                        {edu.location}
-                                    </p>
-                                </div>
-                            </div>
-                            <span className="text-xs font-mono tracking-widest text-zinc-500 bg-white/5 px-3 py-1.5 rounded-full border border-white/5 h-fit whitespace-nowrap">
-                                {edu.duration}
-                            </span>
-                        </div>
-                        <p className="text-zinc-400 font-light leading-relaxed md:pl-15 pl-0 md:ml-15">
-                            {edu.description}
-                        </p>
-                    </motion.div>
-                ))}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {PERSONAL_DATA.education.map((edu, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65, delay: i * 0.08 }}
+            className="panel-elevated rounded-xl p-6 sm:p-7 border border-[var(--line)] hover:border-[var(--line-strong)] transition-colors flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-3 mb-5 font-mono text-[10px]">
+                <span className="inline-flex items-center gap-2 text-[var(--accent)] uppercase tracking-[0.18em]">
+                  <GraduationCap size={14} />
+                  <span>{edu.badge}</span>
+                </span>
+                <span className="px-2.5 py-1 rounded border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)]">
+                  {edu.duration}
+                </span>
+              </div>
+
+              <h3 className="font-display font-bold text-xl sm:text-2xl text-[var(--ink)] leading-snug">
+                {edu.degree}
+              </h3>
+              <p className="mt-1.5 font-editorial italic text-xl text-[var(--muted)]">
+                {edu.institution}
+              </p>
+              <p className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--dim)]">
+                <MapPin size={12} />
+                <span>{edu.location}</span>
+              </p>
+
+              <p className="mt-4 pt-4 border-t border-[var(--line)] font-mono text-xs leading-6 text-[var(--muted)]">
+                {edu.description}
+              </p>
             </div>
-        </section>
-    );
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
 }
