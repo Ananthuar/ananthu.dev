@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T15:10:10.043Z",
+  "generatedAt": "2026-12-11T19:00:11.038Z",
   "source": "github-actions-snapshot",
   "profile": {
     "login": "Ananthuar",
@@ -30,6 +30,28 @@
     "Objective-C": 76
   },
   "repos": [
+    {
+      "id": 1205153398,
+      "name": "ananthu.dev",
+      "full_name": "Ananthuar/ananthu.dev",
+      "html_url": "https://github.com/Ananthuar/ananthu.dev",
+      "description": "Crafted with precision — a portfolio blending design and development.",
+      "fork": false,
+      "archived": false,
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "homepage": "https://ananthu-dev.vercel.app",
+      "topics": [],
+      "created_at": "2026-04-08T17:28:22Z",
+      "updated_at": "2026-07-20T06:34:08Z",
+      "pushed_at": "2026-12-10T15:28:49Z",
+      "languages": {
+        "JavaScript": 176652,
+        "CSS": 2545,
+        "HTML": 1904
+      }
+    },
     {
       "id": 1485662367,
       "name": "Ezra",
@@ -113,28 +135,6 @@
         "HTML": 43968,
         "CSS": 12887,
         "TypeScript": 1447
-      }
-    },
-    {
-      "id": 1205153398,
-      "name": "ananthu.dev",
-      "full_name": "Ananthuar/ananthu.dev",
-      "html_url": "https://github.com/Ananthuar/ananthu.dev",
-      "description": "Crafted with precision — a portfolio blending design and development.",
-      "fork": false,
-      "archived": false,
-      "language": "JavaScript",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "homepage": "https://ananthu-dev.vercel.app",
-      "topics": [],
-      "created_at": "2026-04-08T17:28:22Z",
-      "updated_at": "2026-07-20T06:34:08Z",
-      "pushed_at": "2026-07-20T06:33:52Z",
-      "languages": {
-        "JavaScript": 51269,
-        "CSS": 3940,
-        "HTML": 1480
       }
     },
     {
