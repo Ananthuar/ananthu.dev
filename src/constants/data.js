@@ -35,7 +35,7 @@ export const PERSONAL_DATA = {
     linkedin: "https://linkedin.com/in/ananthuar03",
     whatsapp: "https://wa.me/917025677058",
   },
-  resume: "https://drive.google.com/file/d/1tk1l9Flq8oIW7TEv5QoWg8OyIC7UdNuR/view?usp=drivesdk",
+  resume: "https://drive.google.com/file/d/1xVsc5GWr-HE-3p013Xsq0a_I_4c8IJ9p/view?usp=sharing",
   resumeLocal: "/_ananthu_ar_resume_.pdf",
   profilePhoto: "/profile.png",
   education: [
